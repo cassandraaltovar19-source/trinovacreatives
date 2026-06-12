@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-burgundy: #3f0b14;
+  --color-burgundy-deep: #2c070e;
+  --color-burgundy-soft: #5a1620;
+  --color-navy: #0a3045;
+  --color-navy-deep: #072234;
+  --color-copper: #b07a5b;
+  --color-copper-light: #c99a7e;
+  --color-cream: #faf6f2;
+  --color-ink: #1c1c1e;
+
+  --animate-marquee: marquee 36s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Display type — stands in for the brand font "Asangha Expanded".
+ * Archivo's variable width axis stretched to 125% gives the same wide,
+ * confident look. Swap to a local Asangha Expanded font when licensed
+ * (see README).
+ */
+@utility font-display {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: 125%;
+  letter-spacing: 0.01em;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
+
+::selection {
+  background-color: var(--color-copper);
+  color: #fff;
+}
