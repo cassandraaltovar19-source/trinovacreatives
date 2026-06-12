@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trinova Creatives — Consistent Content. Stronger Presence.</title>
+  <meta name="description" content="We help realtors and real estate teams grow their presence online through consistent long-form YouTube videos and short-form content — without the stress of editing, repurposing, and managing everything themselves." />
+  <meta property="og:title" content="Trinova Creatives — Consistent Content. Stronger Presence." />
+  <meta property="og:description" content="Done-for-you YouTube and short-form content for realtors and real estate teams." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233F0B14'/%3E%3Cpath d='M44.5 42.5a15 15 0 1 1 0-19' fill='none' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='28.5' y='14' width='7' height='34' fill='%23FFFFFF'/%3E%3Crect x='17' y='14' width='30' height='7' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #3f0b14;
+      --burgundy-deep: #2c070e;
+      --navy: #0a3045;
+      --navy-deep: #072234;
+      --copper: #b07a5b;
+      --copper-light: #c99a7e;
+      --cream: #faf6f2;
+      --ink: #1c1c1e;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    body {
+      font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+      background: #fff;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    ::selection { background: var(--copper); color: #fff; }
+
+    /* Display type — stand-in for the brand font "Asangha Expanded".
+       Swap to the licensed font via @font-face when available. */
+    .display {
+      font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+      font-stretch: 125%;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .container { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+    @media (min-width: 640px) { .container { padding: 0 2rem; } }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--copper);
+      margin-bottom: 1rem;
+    }
+
+    h2.display {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--burgundy);
+      text-wrap: balance;
+    }
+
+    .section-intro {
+      margin-top: 1.5rem;
+      font-size: 1.125rem;
+      color: rgba(28, 28, 30, 0.65);
+    }
+
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .btn-copper {
+      background: var(--copper);
+      color: #fff;
+      padding: 1rem 2.25rem;
+      box-shadow: 0 18px 40px rgba(176, 122, 91, 0.3);
+    }
+    .btn-copper:hover {
+      background: var(--copper-light);
+      transform: translateY(-2px);
+      box-shadow: 0 22px 50px rgba(176, 122, 91, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 1rem 2.25rem;
+      font-weight: 600;
+    }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.05); }
+
+    /* ---------- Reveal animations ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ---------- Navbar ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      color: #fff;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+    }
+    .nav.solid {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--burgundy);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(63, 11, 20, 0.08), 0 8px 30px rgba(63, 11, 20, 0.06);
+    }
+    .nav-inner {
+      height: 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-links { display: none; align-items: center; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.8);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav.solid .nav-links a { color: rgba(28, 28, 30, 0.7); }
+    .nav.solid .nav-links a:hover { color: var(--burgundy); }
+    .nav-links .btn { font-size: 0.875rem; padding: 0.65rem 1.5rem; box-shadow: 0 10px 25px rgba(176, 122, 91, 0.25); }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: currentColor;
+      text-decoration: none;
+    }
+    .logo svg { width: 2.25rem; height: 2.25rem; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-name { font-size: 1.125rem; font-weight: 800; letter-spacing: 0.025em; }
+    .logo-sub { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.42em; opacity: 0.7; margin-top: 0.2rem; }
+
+    .menu-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      color: currentColor;
+    }
+    .menu-btn span {
+      display: block;
+      width: 1.5rem;
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.3s var(--ease);
+    }
+    .nav.menu-open .menu-btn span:first-child { transform: translateY(4px) rotate(45deg); }
+    .nav.menu-open .menu-btn span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s var(--ease);
+      background: #fff;
+    }
+    .nav.menu-open .mobile-menu { grid-template-rows: 1fr; }
+    .mobile-menu > div { overflow: hidden; }
+    .mobile-menu nav { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem 1.25rem 1.5rem; }
+    .mobile-menu a {
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      color: rgba(28, 28, 30, 0.8);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .mobile-menu a:hover { background: var(--cream); color: var(--burgundy); }
+    .mobile-menu .btn { margin-top: 0.75rem; text-align: center; color: #fff; }
+
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+      .menu-btn, .mobile-menu { display: none; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--burgundy);
+      color: #fff;
+      text-align: center;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .hero-bg .orb-copper {
+      position: absolute; top: -10rem; right: -10%;
+      width: 34rem; height: 34rem; border-radius: 50%;
+      background: rgba(176, 122, 91, 0.2); filter: blur(140px);
+    }
+    .hero-bg .orb-navy {
+      position: absolute; bottom: -20%; left: -10%;
+      width: 30rem; height: 30rem; border-radius: 50%;
+      background: rgba(10, 48, 69, 0.5); filter: blur(120px);
+    }
+    .hero-bg .vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, rgba(44, 7, 14, 0.55) 100%);
+    }
+    .hero-inner {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 9rem 1.25rem 6rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(4px);
+      border-radius: 9999px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--copper-light);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge i { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--copper); }
+    .hero h1 {
+      max-width: 56rem;
+      font-size: clamp(2.25rem, 7vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    .hero h1 .accent { color: var(--copper-light); }
+    .hero-sub {
+      margin-top: 1.75rem;
+      max-width: 42rem;
+      font-size: clamp(1.125rem, 2vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.75);
+      text-wrap: pretty;
+    }
+    .hero-ctas {
+      margin-top: 2.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) { .hero-ctas { flex-direction: row; } }
+    .hero-note { margin-top: 2.5rem; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.025em; color: rgba(255, 255, 255, 0.5); }
+    .btn .arrow { display: inline-block; margin-left: 0.5rem; transition: transform 0.25s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    /* Hero entrance animation */
+    .hero [data-stagger] { opacity: 0; transform: translateY(32px); animation: rise 0.8s var(--ease) forwards; }
+    .hero [data-stagger="1"] { animation-delay: 0.05s; }
+    .hero [data-stagger="2"] { animation-delay: 0.15s; }
+    .hero [data-stagger="3"] { animation-delay: 0.25s; }
+    .hero [data-stagger="4"] { animation-delay: 0.35s; }
+    .hero [data-stagger="5"] { animation-delay: 0.5s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero [data-stagger] { animation: none; opacity: 1; transform: none; } }
+
+    /* ---------- Sections ---------- */
+    section { padding: 6rem 0; }
+    @media (min-width: 640px) { section { padding: 8rem 0; } }
+
+    /* Why Trinova */
+    .why-grid { display: grid; gap: 3.5rem; }
+    @media (min-width: 1024px) {
+      .why-grid { grid-template-columns: 1fr 1fr; gap: 5rem; }
+      .why-sticky { position: sticky; top: 8rem; align-self: start; }
+    }
+    .why-grid .section-intro { max-width: 28rem; }
+    .pillars { display: flex; flex-direction: column; gap: 1rem; }
+    .pillar {
+      border: 1px solid rgba(63, 11, 20, 0.1);
+      background: rgba(250, 246, 242, 0.6);
+      border-radius: 1rem;
+      padding: 2rem;
+      transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    @media (min-width: 640px) { .pillar { padding: 2.5rem; } }
+    .pillar:hover {
+      transform: translateY(-4px);
+      border-color: rgba(176, 122, 91, 0.4);
+      background: var(--cream);
+      box-shadow: 0 20px 50px rgba(63, 11, 20, 0.08);
+    }
+    .pillar-num { font-family: "Archivo", sans-serif; font-stretch: 125%; font-size: 0.875rem; font-weight: 700; color: var(--copper); }
+    .pillar h3 { margin-top: 0.75rem; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 800; letter-spacing: 0.025em; color: var(--burgundy); }
+    .pillar p { margin-top: 1rem; color: rgba(28, 28, 30, 0.65); }
+
+    /* Services */
+    .services { background: var(--cream); }
+    .center-head { max-width: 42rem; margin: 0 auto; text-align: center; }
+    .cards {
+      margin-top: 4rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      border: 1px solid rgba(63, 11, 20, 0.1);
+      background: #fff;
+      border-radius: 1rem;
+      padding: 2rem;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(63, 11, 20, 0.1); }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--copper);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+    .card:hover::before { transform: scaleX(1); }
+    .card-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      background: rgba(63, 11, 20, 0.05);
+      color: var(--burgundy);
+      transition: background 0.3s, color 0.3s;
+    }
+    .card:hover .card-icon { background: var(--copper); color: #fff; }
+    .card-icon svg { width: 1.5rem; height: 1.5rem; }
+    .card h3 { margin-top: 1.5rem; font-size: 1.125rem; font-weight: 800; letter-spacing: 0.025em; color: var(--burgundy); }
+    .card p { margin-top: 0.75rem; color: rgba(28, 28, 30, 0.65); }
+
+    /* Who We Help */
+    .who {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+    }
+    .who .orb-a {
+      position: absolute; z-index: -1; top: -20%; right: -15%;
+      width: 28rem; height: 28rem; border-radius: 50%;
+      background: rgba(176, 122, 91, 0.15); filter: blur(130px);
+    }
+    .who .orb-b {
+      position: absolute; z-index: -1; bottom: -25%; left: -10%;
+      width: 26rem; height: 26rem; border-radius: 50%;
+      background: rgba(63, 11, 20, 0.4); filter: blur(120px);
+    }
+    .who .eyebrow, .who h2 { color: #fff; }
+    .who .eyebrow { color: var(--copper-light); }
+    .who .section-intro { color: rgba(255, 255, 255, 0.7); max-width: 42rem; }
+    .who-head { max-width: 42rem; }
+    .audiences { margin-top: 4rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 1024px) { .audiences { grid-template-columns: 1fr 1fr; } }
+    .audience {
+      height: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(4px);
+      border-radius: 1.5rem;
+      padding: 2.25rem;
+      transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s;
+    }
+    @media (min-width: 640px) { .audience { padding: 3rem; } }
+    .audience:hover { transform: translateY(-4px); border-color: rgba(176, 122, 91, 0.5); background: rgba(255, 255, 255, 0.08); }
+    .audience h3 { font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 800; letter-spacing: 0.025em; color: var(--copper-light); }
+    .audience > p { margin-top: 1.25rem; color: rgba(255, 255, 255, 0.7); }
+    .audience ul { margin-top: 1.75rem; list-style: none; display: flex; flex-direction: column; gap: 0.875rem; }
+    .audience li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.875rem; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+    .audience li svg { flex-shrink: 0; width: 1rem; height: 1rem; margin-top: 0.25rem; color: var(--copper); }
+
+    /* Results */
+    .stats {
+      margin-top: 4rem;
+      display: grid;
+      gap: 1px;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(63, 11, 20, 0.1);
+      background: rgba(63, 11, 20, 0.1);
+    }
+    @media (min-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat { background: #fff; padding: 2.5rem 1.5rem; text-align: center; }
+    .stat-value { font-size: 3rem; font-weight: 900; color: var(--burgundy); line-height: 1; text-transform: none; }
+    .stat-label { display: block; margin: 0.75rem auto 0; max-width: 11rem; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: rgba(28, 28, 30, 0.55); }
+
+    .benefits { margin-top: 5rem; display: grid; gap: 2.5rem 3rem; }
+    @media (min-width: 640px) { .benefits { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .benefits { grid-template-columns: repeat(3, 1fr); } }
+    .benefit { border-left: 2px solid var(--copper); padding-left: 1.5rem; }
+    .benefit h3 { font-size: 1.125rem; font-weight: 800; letter-spacing: 0.025em; color: var(--burgundy); }
+    .benefit p { margin-top: 0.625rem; color: rgba(28, 28, 30, 0.65); }
+
+    /* Testimonials */
+    .testimonials { background: var(--cream); }
+    .quotes { margin-top: 4rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 1024px) { .quotes { grid-template-columns: repeat(3, 1fr); } }
+    .quote {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      border: 1px solid rgba(63, 11, 20, 0.1);
+      background: #fff;
+      border-radius: 1rem;
+      padding: 2.25rem;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .quote:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(63, 11, 20, 0.1); }
+    .quote svg { width: 2rem; height: 1.5rem; color: var(--copper); }
+    .quote blockquote { margin-top: 1.5rem; color: rgba(28, 28, 30, 0.75); }
+    .quote figcaption { margin-top: 2rem; border-top: 1px solid rgba(63, 11, 20, 0.1); padding-top: 1.5rem; }
+    .quote-name { font-size: 0.875rem; font-weight: 800; letter-spacing: 0.025em; color: var(--burgundy); }
+    .quote-role { margin-top: 0.25rem; font-size: 0.875rem; color: rgba(28, 28, 30, 0.5); }
+
+    /* FAQ */
+    .faq-wrap { max-width: 48rem; margin: 0 auto; }
+    .faq-list { margin-top: 3.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .faq-item {
+      overflow: hidden;
+      border: 1px solid rgba(63, 11, 20, 0.1);
+      background: #fff;
+      border-radius: 1rem;
+      transition: border-color 0.25s;
+    }
+    .faq-item:hover { border-color: rgba(176, 122, 91, 0.4); }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      width: 100%;
+      padding: 1.5rem 1.75rem;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      font-family: "Archivo", sans-serif;
+      font-stretch: 125%;
+      font-size: clamp(1rem, 1.8vw, 1.125rem);
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+    .faq-q .plus {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: rgba(63, 11, 20, 0.05);
+      color: var(--burgundy);
+      transition: transform 0.25s var(--ease);
+    }
+    .faq-q .plus svg { width: 0.875rem; height: 0.875rem; }
+    .faq-item.open .plus { transform: rotate(45deg); }
+    .faq-a {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s var(--ease);
+    }
+    .faq-item.open .faq-a { grid-template-rows: 1fr; }
+    .faq-a > div { overflow: hidden; }
+    .faq-a p { padding: 0 1.75rem 1.75rem; color: rgba(28, 28, 30, 0.65); }
+
+    /* Discovery CTA */
+    .cta {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--burgundy);
+      color: #fff;
+      text-align: center;
+    }
+    .cta .orb-a {
+      position: absolute; z-index: -1; top: -30%; left: 50%;
+      width: 40rem; height: 30rem; transform: translateX(-50%);
+      border-radius: 50%; background: rgba(176, 122, 91, 0.2); filter: blur(140px);
+    }
+    .cta .orb-b {
+      position: absolute; z-index: -1; bottom: -30%; right: -10%;
+      width: 26rem; height: 26rem; border-radius: 50%;
+      background: rgba(10, 48, 69, 0.5); filter: blur(120px);
+    }
+    .cta .eyebrow { color: var(--copper-light); }
+    .cta h2 { color: #fff; max-width: 48rem; margin: 0 auto; }
+    .cta .section-intro { max-width: 36rem; margin: 1.5rem auto 0; color: rgba(255, 255, 255, 0.7); }
+    .expectations {
+      margin: 3.5rem auto 0;
+      max-width: 56rem;
+      display: grid;
+      gap: 1rem;
+      text-align: left;
+    }
+    @media (min-width: 640px) { .expectations { grid-template-columns: 1fr 1fr; } }
+    .expectation {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      height: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(4px);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+    .expectation .num { font-family: "Archivo", sans-serif; font-stretch: 125%; font-size: 0.875rem; font-weight: 700; color: var(--copper-light); margin-top: 0.125rem; }
+    .expectation h3 { font-size: 1rem; font-weight: 800; letter-spacing: 0.025em; }
+    .expectation p { margin-top: 0.375rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.65); }
+    .cta .btn-copper { margin-top: 3.5rem; padding: 1.25rem 3rem; font-size: 1.125rem; box-shadow: 0 25px 60px rgba(176, 122, 91, 0.3); }
+    .cta-note { margin-top: 1.25rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.5); }
+
+    /* Footer */
+    footer { background: var(--navy-deep); color: #fff; }
+    .footer-inner { padding: 4rem 0; }
+    @media (min-width: 640px) { .footer-inner { padding: 5rem 0; } }
+    .footer-grid { display: grid; gap: 3rem; }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+    footer .logo { color: var(--copper-light); }
+    footer .logo svg { width: 2.5rem; height: 2.5rem; }
+    .footer-about { margin-top: 1.25rem; max-width: 24rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.55); }
+    .footer-head {
+      font-family: "Archivo", sans-serif;
+      font-stretch: 125%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--copper-light);
+    }
+    .footer-grid ul { margin-top: 1.25rem; list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-grid a { font-size: 0.875rem; color: rgba(255, 255, 255, 0.65); text-decoration: none; transition: color 0.2s; }
+    .footer-grid a:hover { color: #fff; }
+    .footer-grid a.highlight { font-weight: 600; color: var(--copper-light); }
+    .footer-grid a.highlight:hover { color: var(--copper); }
+    .footer-bottom {
+      margin-top: 3.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+    @media (min-width: 640px) { .footer-bottom { flex-direction: row; } }
+
+    /* ---------- Booking modal ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    @media (min-width: 640px) { .modal { padding: 2rem; } }
+    .modal.open { opacity: 1; visibility: visible; }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 7, 14, 0.7);
+      backdrop-filter: blur(4px);
+    }
+    .modal-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 56rem;
+      height: 85vh;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.4);
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.3s var(--ease);
+    }
+    .modal.open .modal-panel { transform: none; }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(28, 28, 30, 0.1);
+      padding: 0.75rem 1.25rem;
+    }
+    .modal-title { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.05em; color: var(--burgundy); }
+    .modal-actions { display: flex; align-items: center; gap: 1rem; }
+    .modal-actions a { font-size: 0.875rem; font-weight: 600; color: var(--copper); text-decoration: none; text-underline-offset: 4px; }
+    .modal-actions a:hover { text-decoration: underline; }
+    .modal-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      color: rgba(28, 28, 30, 0.6);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .modal-close:hover { background: rgba(28, 28, 30, 0.05); color: var(--ink); }
+    .modal iframe { flex: 1; width: 100%; border: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Trinova Creatives — back to top">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M46.5 43.5a16.5 16.5 0 1 1 0-21" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+          <rect x="28.25" y="12" width="7.5" height="37" fill="currentColor"/>
+          <rect x="16" y="12" width="32" height="7.5" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">
+          <span class="display logo-name">Trinova</span>
+          <span class="logo-sub">Creatives</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why-trinova">Why Trinova</a>
+        <a href="#services">Services</a>
+        <a href="#who-we-help">Who We Help</a>
+        <a href="#results">Results</a>
+        <a href="#faq">FAQ</a>
+        <button class="btn btn-copper" data-booking>Book a Discovery Call</button>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu">
+      <div>
+        <nav aria-label="Mobile">
+          <a href="#why-trinova">Why Trinova</a>
+          <a href="#services">Services</a>
+          <a href="#who-we-help">Who We Help</a>
+          <a href="#results">Results</a>
+          <a href="#faq">FAQ</a>
+          <button class="btn btn-copper" data-booking>Book a Discovery Call</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top" style="padding: 0;">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="orb-copper"></div>
+        <div class="orb-navy"></div>
+        <div class="vignette"></div>
+      </div>
+      <div class="container hero-inner">
+        <p class="hero-badge" data-stagger="1"><i></i>Consistent Content. Stronger Presence.</p>
+        <h1 class="display" data-stagger="2">
+          Show up on YouTube.<br />
+          <span class="accent">Every single week.</span>
+        </h1>
+        <p class="hero-sub" data-stagger="3">
+          We turn your raw footage into polished long-form videos and scroll-stopping
+          shorts — so you build trust and authority with buyers and sellers while you
+          stay focused on closing deals.
+        </p>
+        <div class="hero-ctas" data-stagger="4">
+          <button class="btn btn-copper" data-booking>Book a Discovery Call<span class="arrow">→</span></button>
+          <a href="#why-trinova" class="btn btn-ghost">See how it works</a>
+        </div>
+        <p class="hero-note" data-stagger="5">
+          Built for realtors and real estate teams who are done with inconsistent posting.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Why Trinova ===== -->
+    <section id="why-trinova">
+      <div class="container why-grid">
+        <div class="why-sticky reveal">
+          <p class="eyebrow">Why Trinova</p>
+          <h2 class="display">Your content engine, without the workload</h2>
+          <p class="section-intro">
+            Most realtors don't struggle with ideas — they struggle with everything
+            after the camera stops. Editing, repurposing, thumbnails, uploading,
+            optimizing. We take all of it off your plate.
+          </p>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal">
+            <span class="pillar-num">01</span>
+            <h3 class="display">Consistency, handled</h3>
+            <p>You film once. We turn it into a steady stream of long-form videos and
+            shorts that publish on schedule — week after week, without you chasing deadlines.</p>
+          </div>
+          <div class="pillar reveal" data-delay="1">
+            <span class="pillar-num">02</span>
+            <h3 class="display">Authority that compounds</h3>
+            <p>Every polished video positions you as the local expert. When buyers and
+            sellers binge your content, the listing conversation gets a lot easier.</p>
+          </div>
+          <div class="pillar reveal" data-delay="2">
+            <span class="pillar-num">03</span>
+            <h3 class="display">Trust before the handshake</h3>
+            <p>Professional content means clients feel like they know you before they
+            ever call. You show up to appointments already chosen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="center-head reveal">
+          <p class="eyebrow">Services</p>
+          <h2 class="display">Everything your channel needs. One partner.</h2>
+          <p class="section-intro">
+            From the first cut to the final upload — we handle the entire content
+            pipeline so you only have to do one thing: press record.
+          </p>
+        </div>
+        <div class="cards">
+          <div class="card reveal">
+            <span class="card-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Zm10 4.5v9l8-4.5-8-4.5Z"/></svg></span>
+            <h3 class="display">Long-form YouTube Editing</h3>
+            <p>Cinematic, retention-focused edits that keep viewers watching your market
+            updates, listing tours, and neighborhood guides to the end.</p>
+          </div>
+          <div class="card reveal" data-delay="1">
+            <span class="card-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M11 3a3 3 0 0 0-3 3v20a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H11Zm3 9v8l7-4-7-4Z"/></svg></span>
+            <h3 class="display">Short-form Video Editing</h3>
+            <p>Your best moments, recut into Shorts, Reels, and TikToks designed to stop
+            the scroll and pull new audiences into your world.</p>
+          </div>
+          <div class="card reveal" data-delay="2">
+            <span class="card-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M4 8a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8Zm7 5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-4.5 11h19l-6.5-9-5 6-3-3.5-4.5 6.5Z"/></svg></span>
+            <h3 class="display">Thumbnail Design</h3>
+            <p>Click-worthy thumbnails crafted to win the first impression — because the
+            best video means nothing if no one clicks it.</p>
+          </div>
+          <div class="card reveal">
+            <span class="card-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12h-3a9 9 0 1 1-9-9V4Zm2 2.5V14h7.5A9.04 9.04 0 0 0 18 6.5Z"/></svg></span>
+            <h3 class="display">YouTube Channel Management</h3>
+            <p>Uploads, titles, descriptions, tags, and scheduling — your channel runs
+            like a well-oiled machine without you logging in.</p>
+          </div>
+          <div class="card reveal" data-delay="1">
+            <span class="card-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3l3.7 7.6 8.3 1.2-6 5.9 1.4 8.3L16 22l-7.4 4 1.4-8.3-6-5.9 8.3-1.2L16 3Z"/></svg></span>
+            <h3 class="display">Branding</h3>
+            <p>A cohesive visual identity across every video, thumbnail, and channel
+            asset — so your content is recognizable at a glance.</p>
+          </div>
+          <div class="card reveal" data-delay="2">
+            <span class="card-icon"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5 27V14h5v13H5Zm8.5 0V5h5v22h-5ZM22 27V11h5v16h-5Z"/></svg></span>
+            <h3 class="display">Content Strategy</h3>
+            <p>A clear plan for what to film and when to publish, built around what buyers
+            and sellers in your market actually search for.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Who We Help ===== -->
+    <section class="who" id="who-we-help">
+      <div class="orb-a" aria-hidden="true"></div>
+      <div class="orb-b" aria-hidden="true"></div>
+      <div class="container">
+        <div class="who-head reveal">
+          <p class="eyebrow">Who We Help</p>
+          <h2 class="display">Made for the people who sell homes</h2>
+          <p class="section-intro">
+            We work exclusively with real estate professionals — which means we already
+            speak your language, know your market, and understand what your clients
+            want to watch.
+          </p>
+        </div>
+        <div class="audiences">
+          <div class="audience reveal">
+            <h3 class="display">Realtors</h3>
+            <p>You're the face of your business — and your next client is already
+            watching video to choose their agent. We make sure what they find is
+            polished, consistent, and unmistakably you.</p>
+            <ul>
+              <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.6 13.2 3.9 9.5 2.5 11l5.1 5L17.5 6l-1.4-1.4-8.5 8.6Z"/></svg>Stand out in a crowded local market</li>
+              <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.6 13.2 3.9 9.5 2.5 11l5.1 5L17.5 6l-1.4-1.4-8.5 8.6Z"/></svg>Turn one filming day into weeks of content</li>
+              <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.6 13.2 3.9 9.5 2.5 11l5.1 5L17.5 6l-1.4-1.4-8.5 8.6Z"/></svg>Win listings before the first meeting</li>
+            </ul>
+          </div>
+          <div class="audience reveal" data-delay="1">
+            <h3 class="display">Real Estate Teams</h3>
+            <p>A team with a content engine outgrows a team without one. We keep every
+            agent visible and your brand consistent — across long-form, shorts, and
+            thumbnails.</p>
+            <ul>
+              <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.6 13.2 3.9 9.5 2.5 11l5.1 5L17.5 6l-1.4-1.4-8.5 8.6Z"/></svg>One consistent brand across every agent</li>
+              <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.6 13.2 3.9 9.5 2.5 11l5.1 5L17.5 6l-1.4-1.4-8.5 8.6Z"/></svg>Scalable content production that grows with you</li>
+              <li><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.6 13.2 3.9 9.5 2.5 11l5.1 5L17.5 6l-1.4-1.4-8.5 8.6Z"/></svg>Recruiting power that attracts top producers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Results & Benefits ===== -->
+    <section id="results">
+      <div class="container">
+        <div class="center-head reveal">
+          <p class="eyebrow">Results &amp; Benefits</p>
+          <h2 class="display">What changes when content runs itself</h2>
+        </div>
+        <div class="stats reveal">
+          <div class="stat">
+            <span class="display stat-value" data-count="10" data-suffix="+">0+</span>
+            <span class="stat-label">Hours back in your week</span>
+          </div>
+          <div class="stat">
+            <span class="display stat-value" data-count="48" data-suffix="h">0h</span>
+            <span class="stat-label">Average edit turnaround</span>
+          </div>
+          <div class="stat">
+            <span class="display stat-value" data-count="52" data-suffix="">0</span>
+            <span class="stat-label">Weeks of consistent publishing a year</span>
+          </div>
+          <div class="stat">
+            <span class="display stat-value" data-count="100" data-suffix="%">0%</span>
+            <span class="stat-label">Done-for-you, start to finish</span>
+          </div>
+        </div>
+        <div class="benefits">
+          <div class="benefit reveal">
+            <h3 class="display">Save time</h3>
+            <p>Reclaim the hours you'd lose to editing and spend them where you earn —
+            with clients and listings.</p>
+          </div>
+          <div class="benefit reveal" data-delay="1">
+            <h3 class="display">Stay consistent</h3>
+            <p>A publishing rhythm that never slips, even during your busiest closing season.</p>
+          </div>
+          <div class="benefit reveal" data-delay="2">
+            <h3 class="display">Build authority</h3>
+            <p>Become the agent your market already knows and trusts before they ever reach out.</p>
+          </div>
+          <div class="benefit reveal">
+            <h3 class="display">Increase visibility</h3>
+            <p>Long-form builds depth, shorts build reach. Together they keep you in
+            front of the right people.</p>
+          </div>
+          <div class="benefit reveal" data-delay="1">
+            <h3 class="display">Look professional</h3>
+            <p>Broadcast-quality edits and thumbnails that reflect the caliber of
+            service you actually deliver.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials (placeholder content — replace with real quotes) ===== -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="center-head reveal">
+          <p class="eyebrow">Testimonials</p>
+          <h2 class="display">Trusted by agents who show up</h2>
+        </div>
+        <div class="quotes">
+          <figure class="quote reveal">
+            <div>
+              <svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path d="M0 24V13.7C0 5.8 4.5 1.2 12.3 0l1.5 3.4c-4.4 1.3-6.6 3.8-6.9 7.3H13V24H0Zm19 0V13.7C19 5.8 23.5 1.2 31.3 0l1.5 3.4c-4.4 1.3-6.6 3.8-6.9 7.3H32V24H19Z"/></svg>
+              <blockquote>I went from posting once a month — when I remembered — to
+              publishing every single week. Sellers now mention my videos in listing
+              appointments before I even bring them up.</blockquote>
+            </div>
+            <figcaption>
+              <p class="display quote-name">Sarah Mitchell</p>
+              <p class="quote-role">Realtor · Austin, TX</p>
+            </figcaption>
+          </figure>
+          <figure class="quote reveal" data-delay="1">
+            <div>
+              <svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path d="M0 24V13.7C0 5.8 4.5 1.2 12.3 0l1.5 3.4c-4.4 1.3-6.6 3.8-6.9 7.3H13V24H0Zm19 0V13.7C19 5.8 23.5 1.2 31.3 0l1.5 3.4c-4.4 1.3-6.6 3.8-6.9 7.3H32V24H19Z"/></svg>
+              <blockquote>The quality is on another level. Our team's channel finally
+              looks like the brand we've been building for ten years, and we haven't
+              touched an editing timeline once.</blockquote>
+            </div>
+            <figcaption>
+              <p class="display quote-name">David Chen</p>
+              <p class="quote-role">Team Lead · Pacific Coast Realty</p>
+            </figcaption>
+          </figure>
+          <figure class="quote reveal" data-delay="2">
+            <div>
+              <svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path d="M0 24V13.7C0 5.8 4.5 1.2 12.3 0l1.5 3.4c-4.4 1.3-6.6 3.8-6.9 7.3H13V24H0Zm19 0V13.7C19 5.8 23.5 1.2 31.3 0l1.5 3.4c-4.4 1.3-6.6 3.8-6.9 7.3H32V24H19Z"/></svg>
+              <blockquote>I record on Saturday morning and everything else just happens.
+              Long-form, shorts, thumbnails — done. It's the easiest part of my
+              business now.</blockquote>
+            </div>
+            <figcaption>
+              <p class="display quote-name">Amanda Rodriguez</p>
+              <p class="quote-role">Broker Associate · Miami, FL</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq">
+      <div class="container faq-wrap">
+        <div class="center-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="display">Questions, answered</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item open reveal">
+            <button class="faq-q" aria-expanded="true">
+              How fast is your turnaround?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-a"><div><p>Most long-form videos are delivered within 48–72
+            hours, and short-form content typically within 24–48 hours. Exact timelines
+            depend on your plan and volume — we'll set clear expectations during your
+            discovery call so your publishing schedule never slips.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              What if I want changes to a video?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-a"><div><p>Revisions are part of the process, not an extra.
+            Every deliverable includes revision rounds, and we keep refining until it
+            sounds and looks like you. Most clients find we're dialed into their style
+            within the first couple of videos.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              How do I send footage and receive finished videos?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-a"><div><p>Simple. You upload raw footage to a shared cloud
+            folder (Google Drive, Dropbox, or Frame.io — whatever you already use), and
+            we deliver finished videos, shorts, and thumbnails back to the same place,
+            organized and ready to publish. If we manage your channel, we handle the
+            publishing too.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              What happens on a discovery call?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-a"><div><p>It's a relaxed 30-minute conversation — no
+            pressure, no hard pitch. We'll talk about your goals, look at your current
+            content (or lack of it — that's fine too), explore where the opportunities
+            are in your market, and figure out together whether we're the right
+            fit.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              What does onboarding look like?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-a"><div><p>After your discovery call, we get you set up
+            within days, not weeks. We learn your brand, voice, and market, set up your
+            shared folders and publishing calendar, and walk you through exactly what
+            to film. Your first videos are usually live within the first two
+            weeks.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              Do I need fancy equipment or editing experience?
+              <span class="plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </button>
+            <div class="faq-a"><div><p>Not at all. A modern phone and decent lighting
+            are enough to start — we'll give you simple filming guidelines that make a
+            big difference. You never touch editing software. That's the whole
+            point.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Discovery Call CTA ===== -->
+    <section class="cta" id="book-a-call">
+      <div class="orb-a" aria-hidden="true"></div>
+      <div class="orb-b" aria-hidden="true"></div>
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Book a Discovery Call</p>
+          <h2 class="display">Ready to become the agent everyone watches?</h2>
+          <p class="section-intro">
+            A free 30-minute call. No pressure, no obligations — just a clear picture
+            of what consistent content could do for your business.
+          </p>
+        </div>
+        <div class="expectations">
+          <div class="expectation reveal">
+            <span class="num">01</span>
+            <div>
+              <h3 class="display">Discuss your goals</h3>
+              <p>Where you want your brand and channel to be — and what's been getting
+              in the way.</p>
+            </div>
+          </div>
+          <div class="expectation reveal" data-delay="1">
+            <span class="num">02</span>
+            <div>
+              <h3 class="display">Review your content needs</h3>
+              <p>What you're publishing now, what's working, and what's missing.</p>
+            </div>
+          </div>
+          <div class="expectation reveal">
+            <span class="num">03</span>
+            <div>
+              <h3 class="display">Explore the opportunities</h3>
+              <p>Where video can actually move the needle in your specific market.</p>
+            </div>
+          </div>
+          <div class="expectation reveal" data-delay="1">
+            <span class="num">04</span>
+            <div>
+              <h3 class="display">See if we're a fit</h3>
+              <p>An honest conversation — if we're not the right partner, we'll tell you.</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" data-delay="2">
+          <button class="btn btn-copper" data-booking>Book Your Discovery Call →</button>
+          <p class="cta-note">Free · 30 minutes · Zero commitment</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="logo" aria-label="Trinova Creatives — back to top">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M46.5 43.5a16.5 16.5 0 1 1 0-21" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+              <rect x="28.25" y="12" width="7.5" height="37" fill="currentColor"/>
+              <rect x="16" y="12" width="32" height="7.5" fill="currentColor"/>
+            </svg>
+            <span class="logo-text" style="color: #fff;">
+              <span class="display logo-name">Trinova</span>
+              <span class="logo-sub">Creatives</span>
+            </span>
+          </a>
+          <p class="footer-about">
+            Consistent Content. Stronger Presence. We help realtors and real estate
+            teams grow online with consistent, professional YouTube and short-form
+            content — fully done for you.
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <p class="footer-head">Explore</p>
+          <ul>
+            <li><a href="#why-trinova">Why Trinova</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#who-we-help">Who We Help</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#book-a-call" class="highlight">Book a Discovery Call</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer-head">Connect</p>
+          <ul>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:hello@trinovacreatives.com">hello@trinovacreatives.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Trinova Creatives. All rights reserved.</p>
+        <p>Consistent Content. Stronger Presence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Booking modal ===== -->
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-label="Book a discovery call" aria-hidden="true">
+    <div class="modal-backdrop" data-close-booking></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <p class="display modal-title">Book a Discovery Call</p>
+        <div class="modal-actions">
+          <a href="https://calendar.app.google/Vw4ZeVMYXk5SHv6t8" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+          <button class="modal-close" data-close-booking aria-label="Close booking dialog">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- ?gv=true is Google's appointment-page embed format. If the frame ever
+           renders blank, replace data-src with the canonical embed URL from
+           Google Calendar → appointment schedule → "Embed on a website". -->
+      <iframe data-src="https://calendar.app.google/Vw4ZeVMYXk5SHv6t8?gv=true" title="Schedule a discovery call with Trinova Creatives"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Sticky navbar state
+    const nav = document.getElementById("nav");
+    const onScroll = () => nav.classList.toggle("solid", window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    menuBtn.addEventListener("click", () => {
+      const open = nav.classList.toggle("menu-open");
+      menuBtn.setAttribute("aria-expanded", open);
+      if (open) nav.classList.add("solid");
+      else onScroll();
+    });
+    document.querySelectorAll(".mobile-menu a, .mobile-menu button").forEach((el) =>
+      el.addEventListener("click", () => {
+        nav.classList.remove("menu-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        onScroll();
+      })
+    );
+
+    // Scroll-triggered reveals (staggered via data-delay)
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const delay = Number(entry.target.dataset.delay || 0) * 100;
+          setTimeout(() => entry.target.classList.add("visible"), delay);
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "-80px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    // Animated statistics
+    const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+    const statObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          statObserver.unobserve(el);
+          const target = Number(el.dataset.count);
+          const suffix = el.dataset.suffix || "";
+          const start = performance.now();
+          const tick = (now) => {
+            const progress = Math.min((now - start) / 1800, 1);
+            el.textContent = Math.round(easeOut(progress) * target) + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      },
+      { rootMargin: "-60px 0px" }
+    );
+    document.querySelectorAll("[data-count]").forEach((el) => statObserver.observe(el));
+
+    // FAQ accordion (one open at a time)
+    const faqItems = document.querySelectorAll(".faq-item");
+    faqItems.forEach((item) => {
+      item.querySelector(".faq-q").addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        faqItems.forEach((other) => {
+          other.classList.remove("open");
+          other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          item.querySelector(".faq-q").setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    // Booking modal (iframe loads lazily on first open)
+    const modal = document.getElementById("bookingModal");
+    const bookingFrame = modal.querySelector("iframe");
+    const openBooking = () => {
+      if (!bookingFrame.src) bookingFrame.src = bookingFrame.dataset.src;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    };
+    const closeBooking = () => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+    document.querySelectorAll("[data-booking]").forEach((btn) => btn.addEventListener("click", openBooking));
+    document.querySelectorAll("[data-close-booking]").forEach((el) => el.addEventListener("click", closeBooking));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeBooking();
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
